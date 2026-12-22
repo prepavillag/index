@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang='es'>
 <head>
@@ -215,7 +216,7 @@ tr:nth-child(even) { background-color: var(--light-bg); }
             <div class="sistema-container">
                 <div class="sistema-text">
                     <p class="sistema-titulo">Sistema de Consulta de Información Estudiantil</p>
-                    <p class="sistema-version">SiCIE MVG+ v.5.2</p>
+                    <p class="sistema-version">SiCIE MVG+ v.6.0</p>
                 </div>
                 <img src="https://static.wixstatic.com/media/79b9a2_4464d9acd87f43ee85bdfea576ae9b1c~mv2.png" 
                      alt="Logo Sistema" class="logo-sistema">
@@ -284,7 +285,7 @@ let semanasVisibles = 5;
 
 function verificar() {
     const clave = document.getElementById('clave').value;
-    if (clave === "20261014") {
+    if (clave === "20270118") {
         document.getElementById('login').style.display = 'none';
         document.getElementById('contenido').style.display = 'block';
         cargarManifiesto();
@@ -312,7 +313,7 @@ function formatearSemana(iso) {
 
 async function cargarManifiesto() {
     try {
-        const r = await fetch(`historico/index.json`, { cache: 'no-cache' });
+        const r = await fetch(`historico/index.json?t=${Date.now()}`, { cache: 'no-cache' });
         if (!r.ok) throw new Error('manifiesto no disponible');
         manifiesto = await r.json();
     } catch (e) {
@@ -355,7 +356,7 @@ async function cambiarSemana(semana) {
     const tab = document.querySelector(`.tab-semana[data-semana="${semana}"]`);
     if (tab) tab.classList.add('activa');
     try {
-        const r = await fetch(`historico/${semana}.json`, { cache: 'no-cache' });
+        const r = await fetch(`historico/${semana}.json?t=${Date.now()}`, { cache: 'no-cache' });
         if (!r.ok) throw new Error('JSON no disponible');
         const data = await r.json();
         datos = data.datos;
@@ -617,7 +618,7 @@ function generarCartaDesempeno() {
     doc.setFontSize(10);
     doc.text(`Documento correspondiente a la semana del ${formatearSemana(SEMANA_ACTUAL)}, generado el: ${fecha}`, pageWidth / 2, yPos, { align: 'center' });
     yPos += 5;
-    doc.text("Sistema de Consulta de Información Estudiantil - SiCIE MVG+ v.5.2", pageWidth / 2, yPos, { align: 'center' });
+    doc.text("Sistema de Consulta de Información Estudiantil - SiCIE MVG+ v.6.0", pageWidth / 2, yPos, { align: 'center' });
     const nombreArchivo = `Reporte_${nombreEstudiante.replace(/[^a-z0-9]/gi, '_')}_${codigo}.pdf`;
     doc.save(nombreArchivo);
     alert(`✅ Reporte de desempeño generado exitosamente:\n"${nombreArchivo}"`);
